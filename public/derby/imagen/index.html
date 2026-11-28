@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Derby · La Purísima · Lista Imagen</title>
+<meta name="description" content="Lista de imagen · Derby La Purísima · Badiu, La Cerdanya · Domingo 6 de diciembre">
+<meta property="og:title" content="Derby · La Purísima · Lista Imagen · Dom 6 Dic">
+<meta property="og:description" content="Apúntate a la lista de imagen de Derby en Badiu, La Cerdanya. Some things are better above the clouds.">
+<meta property="og:image" content="/derby/imagen/derby-cerdanya-06-12.jpg">
+<meta name="theme-color" content="#efe3e6">
+<link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png">
+<style>
+/* -------------------------------------------------------------------------
+ * Derby · La Purísima — image list.
+ * Look lifted from the flyer: washed pink/blue film, cloud blur, dense
+ * flat-green grotesk. Light ground, so it reads in daylight on the slopes.
+ * ---------------------------------------------------------------------- */
+:root {
+  --green: #1f6f2b;
+  --green-deep: #155220;
+  --green-12: rgba(31, 111, 43, 0.12);
+  --green-25: rgba(31, 111, 43, 0.25);
+  --pink: #f3dfe3;
+  --sky: #c9d3e2;
+  --paper: #f8f3f3;
+  --ink: #183b1e;
+  --mute: #5d6f60;
+  --sans: 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--pink); }
+body {
+  margin: 0;
+  min-height: 100dvh;
+  color: var(--ink);
+  font: 16px/1.5 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  background: linear-gradient(170deg, #f6e6ea 0%, #e8e3ee 45%, #d9e0ea 100%);
+}
+a { color: inherit; }
+
+/* Flyer blown up and blurred into a cloud field behind everything. */
+.sky {
+  position: fixed;
+  inset: -10%;
+  z-index: -2;
+  background: url('/derby/imagen/flyer-blur.jpg') center / cover no-repeat;
+  filter: blur(40px) saturate(1.1);
+  opacity: 0.85;
+}
+/* Film grain, like the flyer's paper. */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.22;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .3 0 0 0 0 .3 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---- Ticker ---- */
+.ticker {
+  overflow: hidden;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--green-25);
+  background: rgba(248, 243, 243, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  padding-top: env(safe-area-inset-top);
+}
+.ticker div {
+  display: inline-block;
+  padding: 10px 0;
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--green);
+  animation: tick 30s linear infinite;
+}
+.ticker span { padding: 0 16px; }
+@keyframes tick { to { transform: translateX(-50%); } }
+
+/* ---- Hero ---- */
+.hero {
+  padding: clamp(40px, 8vw, 88px) max(5vw, 18px) 30px;
+  text-align: center;
+  color: var(--green);
+}
+.pre {
+  margin: 0 0 4px;
+  font-weight: 800;
+  font-size: clamp(13px, 2.2vw, 16px);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+h1 {
+  margin: 0;
+  font-weight: 800;
+  font-size: clamp(84px, 24vw, 210px);
+  line-height: 0.86;
+  letter-spacing: -0.055em;
+  /* The flyer's soft ink bleed. */
+  text-shadow: 0 0 1px rgba(31, 111, 43, 0.6), 0 0 14px rgba(31, 111, 43, 0.18);
+}
+.sub {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 4px 14px;
+  max-width: 34rem;
+  margin: 18px auto 0;
+  font-weight: 800;
+  font-size: clamp(13px, 3.3vw, 18px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+.sub span:nth-child(3n + 1) { text-align: left; }
+.sub span:nth-child(3n) { text-align: right; }
+.tagline {
+  margin: 10px 0 0;
+  font-weight: 800;
+  font-size: clamp(12px, 3vw, 17px);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+.badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 24px; }
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  padding: 9px 16px;
+  border: 1px solid var(--green-25);
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--green-deep);
+  background: rgba(248, 243, 243, 0.6);
+}
+.badge.alt { color: var(--paper); background: var(--green); border-color: var(--green); }
+.badge i {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 0 4px rgba(31, 111, 43, 0.2);
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse { 50% { box-shadow: 0 0 0 8px rgba(31, 111, 43, 0); } }
+
+/* ---- Main ---- */
+.main {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(22px, 4vw, 48px);
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 8px max(5vw, 18px) 60px;
+  align-items: start;
+}
+.flyer { position: sticky; top: 20px; }
+.frame {
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid var(--green-25);
+  aspect-ratio: 4 / 5;
+  background: var(--sky);
+  box-shadow: 0 30px 70px -32px rgba(21, 82, 32, 0.55);
+}
+.frame img { display: block; width: 100%; height: 100%; object-fit: cover; -webkit-touch-callout: default; }
+
+.btn {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  width: 100%; min-height: 54px; padding: 14px 20px;
+  border-radius: 14px; border: 0;
+  font: 800 16px/1.2 var(--sans); letter-spacing: -0.01em;
+  text-decoration: none; cursor: pointer;
+  transition: transform 0.15s ease, filter 0.15s ease, background 0.15s ease;
+}
+.btn:active { transform: scale(0.98); }
+.btn:focus-visible, input:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+.btn svg { width: 20px; height: 20px; flex: none; }
+.ghost { margin-top: 14px; background: rgba(248, 243, 243, 0.5); color: var(--green); border: 1.5px solid var(--green); }
+.ghost:hover { background: rgba(248, 243, 243, 0.85); }
+.hint { margin: 10px 0 0; font-size: 13px; color: var(--mute); text-align: center; }
+
+.card {
+  background: rgba(248, 243, 243, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--green-25);
+  border-radius: 22px;
+  padding: clamp(22px, 4vw, 36px);
+  box-shadow: 0 24px 60px -36px rgba(21, 82, 32, 0.45);
+}
+.step { display: flex; align-items: center; gap: 12px; margin: 0 0 6px; }
+.num {
+  display: grid; place-items: center; flex: none;
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--green); color: var(--paper);
+  font-weight: 800; font-size: 15px;
+}
+h2 { margin: 0; font-weight: 800; font-size: clamp(24px, 3.4vw, 30px); line-height: 1.05; letter-spacing: -0.035em; color: var(--green-deep); }
+.lead { color: var(--mute); margin: 10px 0 22px; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+label { display: block; font-weight: 700; font-size: 14px; margin: 0 0 7px; color: var(--ink); }
+.f { margin-bottom: 16px; }
+input {
+  width: 100%; min-height: 52px; padding: 14px 16px;
+  border-radius: 12px; border: 1.5px solid rgba(24, 59, 30, 0.18);
+  background: rgba(255, 255, 255, 0.75); color: var(--ink);
+  font: 16px var(--sans);
+  transition: border-color 0.15s;
+}
+input::placeholder { color: #8f9b91; }
+input:focus { border-color: var(--green); outline: 0; }
+input[aria-invalid='true'] { border-color: #c2414b; }
+.err { display: none; color: #b0303b; font-size: 13px; margin-top: 6px; }
+input[aria-invalid='true'] + .err { display: block; }
+.primary { background: var(--green); color: var(--paper); margin-top: 6px; box-shadow: 0 12px 28px -12px rgba(31, 111, 43, 0.6); }
+.primary:hover { background: var(--green-deep); }
+.primary[disabled] { opacity: 0.7; cursor: progress; }
+.legal { font-size: 12.5px; color: var(--mute); margin: 14px 0 0; line-height: 1.45; }
+
+.sep { height: 1px; background: var(--green-25); margin: 30px 0; }
+.wa { background: #25d366; color: #05230f; box-shadow: 0 12px 28px -12px rgba(37, 211, 102, 0.6); }
+.wa:hover { filter: brightness(1.04); }
+.locked { opacity: 0.45; pointer-events: none; filter: grayscale(0.6); }
+.lockmsg { font-size: 13px; color: var(--mute); margin: 10px 0 0; }
+.ok {
+  display: none; align-items: flex-start; gap: 12px;
+  padding: 14px 16px; margin-bottom: 6px;
+  border-radius: 14px; background: var(--green-12); border: 1px solid var(--green-25);
+}
+.ok svg { width: 22px; height: 22px; flex: none; color: var(--green); margin-top: 2px; }
+.done .ok { display: flex; }
+.done form { display: none; }
+
+.info {
+  display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
+  gap: 1px; margin-top: 22px; overflow: hidden;
+  border-radius: 14px; border: 1px solid var(--green-25); background: var(--green-25);
+}
+.info div { background: rgba(248, 243, 243, 0.92); padding: 14px 10px; text-align: center; }
+.info small { display: block; color: var(--mute); font-size: 12px; }
+.info strong { font-size: 15px; color: var(--green-deep); white-space: nowrap; letter-spacing: -0.01em; }
+
+footer {
+  border-top: 1px solid var(--green-25);
+  padding: 26px max(5vw, 18px) calc(34px + env(safe-area-inset-bottom));
+  text-align: center; color: var(--mute); font-size: 13px;
+}
+footer strong { display: block; margin-bottom: 6px; font-weight: 800; font-size: 22px; letter-spacing: -0.04em; color: var(--green); }
+
+@media (max-width: 760px) {
+  .main { grid-template-columns: minmax(0, 1fr); }
+  .flyer { position: static; max-width: 420px; width: 100%; margin: 0 auto; }
+  .form-col { order: -1; }
+}
+@media (max-width: 420px) {
+  .row { grid-template-columns: 1fr; gap: 0; }
+  .info { --cols: 2 !important; }
+  .info > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) { .ticker div, .badge i { animation: none; } }
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="ticker" aria-hidden="true"><div id="tk"></div></div>
+
+<header class="hero">
+  <p class="pre">Race the night presenta</p>
+  <h1>DERBY</h1>
+  <p class="sub" aria-label="Domingo 6 de diciembre · La Purísima · Badiu, La Cerdanya">
+    <span>06.12</span><span>La Purísima</span><span>06.12</span>
+    <span>La Cerdanya</span><span>Badiu</span><span>La Cerdanya</span>
+  </p>
+  <p class="tagline">Some things are better above the clouds.</p>
+  <div class="badges">
+    <span class="badge"><i></i>Lista de imagen abierta</span>
+    <span class="badge alt" id="maxBadge" hidden></span>
+  </div>
+</header>
+
+<main class="main">
+  <section class="flyer" aria-label="Flyer">
+    <div class="frame">
+      <img id="flyer" src="/derby/imagen/derby-cerdanya-06-12.webp" alt="Flyer Derby · La Purísima · 06.12 · Badiu, La Cerdanya · Some things are better above the clouds" width="1080" height="1350" fetchpriority="high">
+    </div>
+    <a class="btn ghost" id="dl" href="/derby/imagen/derby-cerdanya-06-12.jpg" download="Derby-La-Purisima-06-12.jpg">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></svg>
+      Descargar flyer
+    </a>
+    <p class="hint">Si no se descarga, mantén pulsada la imagen y dale a «Guardar».</p>
+  </section>
+
+  <section class="form-col">
+    <div class="card" id="card">
+      <div class="step"><span class="num">1</span><h2>Apúntate a la lista</h2></div>
+      <p class="lead">Rellena tus datos para entrar en la lista de imagen de Derby · La Purísima.</p>
+
+      <div class="ok" role="status" aria-live="polite">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>
+        <div><strong id="okname">¡Ya estás en la lista!</strong><br><span style="color:var(--mute);font-size:14px">Último paso: entra en el grupo de WhatsApp para recibir toda la info.</span></div>
+      </div>
+
+      <form id="form" novalidate>
+        <div class="row">
+          <div class="f">
+            <label for="nombre">Nombre</label>
+            <input id="nombre" name="nombre" autocomplete="given-name" placeholder="Laura" required>
+            <div class="err">Escribe tu nombre</div>
+          </div>
+          <div class="f">
+            <label for="apellidos">Apellidos</label>
+            <input id="apellidos" name="apellidos" autocomplete="family-name" placeholder="García López" required>
+            <div class="err">Escribe tus apellidos</div>
+          </div>
+        </div>
+        <div class="f">
+          <label for="email">Correo electrónico</label>
+          <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="laura@gmail.com" required>
+          <div class="err">Revisa el correo, parece que no es válido</div>
+        </div>
+        <button class="btn primary" id="send" type="submit">Apuntarme</button>
+        <p class="legal">Tus datos solo se usan para gestionar la lista de imagen de este evento.</p>
+      </form>
+
+      <div class="sep"></div>
+
+      <div class="step"><span class="num">2</span><h2>Únete al grupo</h2></div>
+      <p class="lead" style="margin-bottom:16px">Toda la info de la noche, horarios, transporte y novedades van por el grupo.</p>
+      <div id="waWrap" class="locked">
+        <a class="btn wa" id="wa" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6C8 23.4 10 24 12 24c6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg>
+          Unirme al grupo de WhatsApp
+        </a>
+      </div>
+      <p class="lockmsg" id="lockmsg">Se desbloquea al apuntarte.</p>
+
+      <div class="info" id="info">
+        <div><small>Fecha</small><strong>Dom 6 dic</strong></div>
+        <div><small>Sala</small><strong>Badiu</strong></div>
+        <div><small>Zona</small><strong>La Cerdanya</strong></div>
+        <div id="maxInfo" hidden><small>Entrada máx.</small><strong id="maxInfoVal"></strong></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <strong>DERBY</strong>
+  La Purísima · Domingo 6 de diciembre · Badiu, La Cerdanya<br>
+  © 2026 Race the night · Lista de imagen gestionada por el equipo de relaciones públicas del evento.
+</footer>
+
+<script>
+{
+  /* =======================================================================
+   * EVENT CONFIG — the only block to touch for this event.
+   *
+   * FORM: a Google Form's .../formResponse URL, with each field's entry.N id
+   *       (Google Form → ⋮ → "Get pre-filled link", fill dummy values, copy).
+   *       Left empty, the form refuses to submit instead of pretending.
+   * ===================================================================== */
+  const CONFIG = {
+    FORM: "",
+    FIELDS: { nombre: "entry.XXXX", apellidos: "entry.XXXX", email: "entry.XXXX" },
+    WHATSAPP: "",
+    MAX_ENTRY: "",
+    STORAGE_KEY: "derby-imagen-0612",
+  };
+
+  const $ = (id) => document.getElementById(id);
+
+  const t = ['Derby', 'La Purísima', '06.12', 'Badiu', 'La Cerdanya', 'Some things are better above the clouds', 'Race the night', 'Lista imagen']
+    .map((s) => '<span>' + s + '</span><span>·</span>').join('');
+  $("tk").innerHTML = t.repeat(6);
+
+  if (CONFIG.MAX_ENTRY) {
+    $("maxBadge").textContent = "Entrada máxima " + CONFIG.MAX_ENTRY;
+    $("maxBadge").hidden = false;
+    $("maxInfoVal").textContent = CONFIG.MAX_ENTRY;
+    $("maxInfo").hidden = false;
+  } else {
+    $("maxInfo").remove();
+    $("info").style.setProperty("--cols", "3");
+  }
+
+  if (CONFIG.WHATSAPP) $("wa").href = CONFIG.WHATSAPP;
+
+  const card = $("card"), form = $("form"), send = $("send");
+  const waWrap = $("waWrap"), lockmsg = $("lockmsg"), okname = $("okname");
+
+  const unlock = (name) => {
+    card.classList.add("done");
+    if (CONFIG.WHATSAPP) {
+      waWrap.classList.remove("locked");
+      lockmsg.style.display = "none";
+    } else {
+      lockmsg.textContent = "El enlace al grupo se publicará muy pronto aquí.";
+    }
+    okname.textContent = name ? "¡Ya estás en la lista, " + name + "!" : "¡Ya estás en la lista!";
+  };
+
+  try { const s = JSON.parse(localStorage.getItem(CONFIG.STORAGE_KEY) || "null"); if (s) unlock(s.n); } catch (e) {}
+
+  const valid = (el) => {
+    const v = el.value.trim();
+    const ok = el.type === "email" ? /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) : v.length >= 2;
+    el.setAttribute("aria-invalid", ok ? "false" : "true");
+    return ok;
+  };
+  form.querySelectorAll("input").forEach((i) => i.addEventListener("blur", () => { if (i.value) valid(i); }));
+  form.querySelectorAll("input").forEach((i) => i.addEventListener("input", () => { if (i.getAttribute("aria-invalid") === "true") valid(i); }));
+
+  const cap = (s) => s.trim().replace(/\s+/g, " ").toLowerCase().replace(/(^|[\s-])(\p{L})/gu, (m, a, b) => a + b.toUpperCase());
+
+  const fail = (msg) => {
+    send.disabled = false; send.textContent = "Apuntarme";
+    lockmsg.textContent = msg;
+    lockmsg.style.color = "#b0303b";
+  };
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const bad = [...form.querySelectorAll("input")].filter((el) => !valid(el));
+    if (bad.length) { bad[0].focus(); return; }
+    if (!CONFIG.FORM) { fail("La lista aún no está activa. Vuelve a intentarlo en un rato."); return; }
+
+    const n = cap(form.nombre.value), a = cap(form.apellidos.value), m = form.email.value.trim().toLowerCase();
+    send.disabled = true; send.textContent = "Enviando…";
+    const body = new URLSearchParams({ [CONFIG.FIELDS.nombre]: n, [CONFIG.FIELDS.apellidos]: a, [CONFIG.FIELDS.email]: m });
+    try {
+      await fetch(CONFIG.FORM, { method: "POST", mode: "no-cors", body });
+      try { localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify({ n })); } catch (e) {}
+      lockmsg.style.color = "";
+      unlock(n);
+      card.scrollIntoView({ behavior: "smooth", block: "start" });
+    } catch (err) {
+      fail("No se ha podido enviar. Revisa tu conexión y vuelve a intentarlo.");
+    }
+  });
+
+  // Blob download for browsers that ignore `download` on a plain link (iOS in-app browsers).
+  $("dl").addEventListener("click", async (e) => {
+    try {
+      e.preventDefault();
+      const blob = await (await fetch($("dl").href)).blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = "Derby-La-Purisima-06-12.jpg";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    } catch (err) { window.location.href = $("dl").href; }
+  });
+}
+</script>
+</body>
+</html>

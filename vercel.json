@@ -3,7 +3,20 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "derby.quartierbarcelona.com" }],
+      "destination": "/imagen",
+      "permanent": false
+    }
+  ],
   "rewrites": [
+    {
+      "source": "/imagen",
+      "has": [{ "type": "host", "value": "derby.quartierbarcelona.com" }],
+      "destination": "/derby/imagen/index.html"
+    },
     {
       "source": "/logo_sinfondo_quartier_negro",
       "destination": "/logo_sinfondo_quartier_negro.png"
