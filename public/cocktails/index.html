@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#0b0a09" />
+    <title>Cocktail Menu · Saint Levant Afterparty · Cova × Quartier</title>
+    <meta name="description" content="Cocktail menu — Saint Levant Afterparty, 28.11.2026. Club Dabke × Cova × Quartier Pedralbes." />
+    <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/brand/favicon-180.png" />
+    <style>
+      :root {
+        --bg: #0b0a09;
+        --cream: #f4ecda;
+        --cream-70: rgba(244, 236, 218, 0.72);
+        --gold: #c9a96a;
+        --gold-40: rgba(201, 169, 106, 0.45);
+        --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+        background: var(--bg);
+      }
+
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        background:
+          radial-gradient(120% 60% at 50% 0%, rgba(201, 169, 106, 0.08), transparent 60%),
+          var(--bg);
+        color: var(--cream);
+        font-family: var(--serif);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .menu {
+        width: 100%;
+        max-width: 34rem;
+        margin-inline: auto;
+        padding:
+          calc(2.25rem + env(safe-area-inset-top))
+          calc(1.5rem + env(safe-area-inset-right))
+          calc(2.5rem + env(safe-area-inset-bottom))
+          calc(1.5rem + env(safe-area-inset-left));
+      }
+
+      /* ---- Partner logos ---- */
+      .logos {
+        display: grid;
+        grid-template-columns: 1fr auto 1.25fr auto 1fr;
+        align-items: center;
+        gap: clamp(0.6rem, 3vw, 1.1rem);
+      }
+
+      .logos img {
+        display: block;
+        width: 100%;
+        height: auto;
+        margin-inline: auto;
+      }
+
+      .logos .dabke {
+        max-width: 5.5rem;
+      }
+
+      .logos .cova {
+        max-width: 8rem;
+      }
+
+      .logos .quartier {
+        max-width: 6.5rem;
+      }
+
+      .logos .rule {
+        width: 1px;
+        height: 2.75rem;
+        background: var(--gold-40);
+      }
+
+      /* ---- Heading ---- */
+      .head {
+        margin-top: clamp(2rem, 8vw, 2.75rem);
+        text-align: center;
+      }
+
+      h1 {
+        margin: 0;
+        font-weight: 700;
+        font-size: clamp(1.45rem, 7vw, 2.1rem);
+        line-height: 1.15;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        /* Optical centring: tracking adds trailing space after the last glyph. */
+        text-indent: 0.12em;
+      }
+
+      .divider {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin: 1.25rem auto;
+        max-width: 18rem;
+        color: var(--gold);
+      }
+
+      .divider::before,
+      .divider::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: linear-gradient(to right, transparent, var(--gold-40));
+      }
+
+      .divider::after {
+        background: linear-gradient(to left, transparent, var(--gold-40));
+      }
+
+      .divider svg {
+        width: 0.9rem;
+        height: 0.9rem;
+        flex: 0 0 auto;
+      }
+
+      .event {
+        margin: 0;
+        font-style: italic;
+        font-size: clamp(1.25rem, 6vw, 1.75rem);
+        line-height: 1.1;
+      }
+
+      .date {
+        margin: 0.5rem 0 0;
+        font-family: Helvetica, 'Helvetica Neue', Arial, sans-serif;
+        font-size: 0.75rem;
+        letter-spacing: 0.42em;
+        text-indent: 0.42em;
+        color: var(--cream-70);
+      }
+
+      /* ---- Items ---- */
+      .items {
+        list-style: none;
+        margin: clamp(2rem, 8vw, 2.75rem) 0 0;
+        padding: 0;
+      }
+
+      .item {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        column-gap: 1rem;
+        align-items: baseline;
+        padding: 1.1rem 0;
+        border-top: 1px solid var(--gold-40);
+      }
+
+      .item:first-child {
+        border-top: 0;
+        padding-top: 0;
+      }
+
+      .name {
+        margin: 0;
+        font-size: clamp(1.15rem, 5.2vw, 1.4rem);
+        font-weight: 600;
+        line-height: 1.2;
+      }
+
+      .nowrap {
+        white-space: nowrap;
+      }
+
+      .price {
+        font-size: clamp(1.15rem, 5.2vw, 1.4rem);
+        font-weight: 600;
+        white-space: nowrap;
+        font-variant-numeric: lining-nums tabular-nums;
+      }
+
+      .desc {
+        grid-column: 1 / -1;
+        margin: 0.3rem 0 0;
+        font-style: italic;
+        font-size: clamp(0.95rem, 4.2vw, 1.08rem);
+        line-height: 1.35;
+        color: var(--cream-70);
+      }
+
+      .foot {
+        margin-top: 1.75rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="menu">
+      <header class="logos" aria-label="Club Dabke × Cova × Quartier Pedralbes">
+        <img class="dabke" src="/menu/club-dabke.png" alt="Club Dabke" width="180" height="95" />
+        <span class="rule" aria-hidden="true"></span>
+        <img class="cova" src="/brand/cova-cream.png" alt="Cova" width="598" height="359" />
+        <span class="rule" aria-hidden="true"></span>
+        <img class="quartier" src="/brand/quartier-white.svg" alt="Quartier Pedralbes" width="216" height="60" />
+      </header>
+
+      <div class="head">
+        <h1>Cocktail Menu</h1>
+
+        <div class="divider" aria-hidden="true">
+          <svg viewBox="0 0 16 16"><path fill="currentColor" d="M8 0c.5 4.2 3.8 7.5 8 8-4.2.5-7.5 3.8-8 8-.5-4.2-3.8-7.5-8-8 4.2-.5 7.5-3.8 8-8z" /></svg>
+        </div>
+
+        <p class="event">Saint Levant Afterparty</p>
+        <p class="date"><time datetime="2026-11-28">28.11.2026</time></p>
+      </div>
+
+      <ul class="items">
+        <li class="item">
+          <h2 class="name">Classic Mojito</h2>
+          <span class="price">€12</span>
+          <p class="desc">Rum, lime, fresh mint, sugar, soda</p>
+        </li>
+        <li class="item">
+          <h2 class="name">Strawberry Mojito</h2>
+          <span class="price">€12</span>
+          <p class="desc">Rum, lime, fresh mint, strawberry purée, soda</p>
+        </li>
+        <li class="item">
+          <h2 class="name">Piña Colada</h2>
+          <span class="price">€12</span>
+          <p class="desc">Rum, pineapple juice, coconut cream, crushed ice</p>
+        </li>
+        <li class="item">
+          <h2 class="name">Strawberry Daiquiri</h2>
+          <span class="price">€12</span>
+          <p class="desc">Rum, lime, strawberry purée, crushed ice</p>
+        </li>
+        <li class="item">
+          <h2 class="name">Tropical Rum</h2>
+          <span class="price">€12</span>
+          <p class="desc">Rum, pineapple, lime, a touch of coconut, topped with soda</p>
+        </li>
+      </ul>
+
+      <div class="divider foot" aria-hidden="true">
+        <svg viewBox="0 0 16 16"><path fill="currentColor" d="M8 0c.5 4.2 3.8 7.5 8 8-4.2.5-7.5 3.8-8 8-.5-4.2-3.8-7.5-8-8 4.2-.5 7.5-3.8 8-8z" /></svg>
+      </div>
+    </main>
+  </body>
+</html>
