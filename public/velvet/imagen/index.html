@@ -176,6 +176,7 @@ input[aria-invalid='true'] + .err { display: block; }
 .plock { padding: 14px 16px; border-radius: 12px; background: #fff; border: 1px dashed var(--line); color: var(--mute); font-size: 14px; }
 .howto { margin: 0 0 16px; padding: 0 0 0 20px; color: var(--mute); font-size: 14px; }
 .howto li { margin-bottom: 4px; }
+.aviso { margin: 0 0 16px; padding: 12px 14px; border-radius: 10px; font-size: 13.5px; line-height: 1.45; color: var(--ink); background: #fff; border: 1px solid var(--line); border-left: 3px solid var(--red); }
 .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .shot {
   position: relative; display: grid; place-items: center; aspect-ratio: 9 / 16;
@@ -325,6 +326,7 @@ footer img { width: 140px; height: auto; display: block; margin: 0 auto 10px; op
           <li>Captura de tu historia con el flyer.</li>
           <li>Captura de quién la ha visto (desliza hacia arriba en tu historia).</li>
         </ol>
+        <p class="aviso" role="note"><strong>Aviso:</strong> las capturas serán analizadas con algoritmos de inteligencia artificial para detectar fraudes o modificaciones.</p>
         <p class="plock" id="proofLock" hidden></p>
         <form id="proofForm" hidden>
           <div class="shots">
