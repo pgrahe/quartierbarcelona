@@ -84,6 +84,10 @@ h1 {
 .date { margin: 14px 0 0; font: italic 500 clamp(18px, 4.4vw, 24px) var(--serif); }
 .place { margin: 4px 0 0; font-size: 14px; color: var(--cream-70); }
 
+.deadline {
+  display: inline-block; margin: 16px 0 0; padding: 8px 16px; border-radius: 999px;
+  background: var(--cream); color: var(--red-deep); font: 700 13px var(--sans); letter-spacing: 0.02em;
+}
 .nights { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 22px; }
 .nights a {
   text-decoration: none; padding: 8px 14px; border-radius: 999px;
@@ -192,7 +196,7 @@ input[aria-invalid='true'] + .err { display: block; }
 .mylink button { flex: none; min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1.5px solid var(--red); background: transparent; color: var(--red); font: 700 14px var(--sans); cursor: pointer; }
 
 .info {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1px; margin-top: 22px; overflow: hidden;
   border-radius: 12px; border: 1px solid var(--line); background: var(--line);
 }
@@ -220,6 +224,7 @@ footer img { width: 140px; height: auto; display: block; margin: 0 auto 10px; op
 }
 @media (max-width: 420px) {
   .row { grid-template-columns: 1fr; gap: 0; }
+  .info { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (prefers-reduced-motion: reduce) { .ticker div { animation: none; } }
 </style>
@@ -235,6 +240,7 @@ footer img { width: 140px; height: auto; display: block; margin: 0 auto 10px; op
   <h1 id="nightName">&nbsp;</h1>
   <p class="date" id="nightDate">&nbsp;</p>
   <p class="place">Santa Caterina de Siena, 28 · Barcelona</p>
+  <p class="deadline" id="deadline" hidden></p>
   <nav class="nights" id="nights" aria-label="Noches" hidden></nav>
 </header>
 
@@ -314,7 +320,7 @@ footer img { width: 140px; height: auto; display: block; margin: 0 auto 10px; op
       <div id="proof" hidden>
         <div class="sep"></div>
         <div class="step"><span class="num">3</span><h2>Sube tus capturas</h2></div>
-        <p class="lead" style="margin-bottom:14px">Publica el flyer en tu historia de Instagram (pública, no solo mejores amigos) y déjala puesta toda la noche.</p>
+        <p class="lead" style="margin-bottom:14px">Publica el flyer en tu historia de Instagram (pública, no solo mejores amigos) y déjala puesta toda la noche. <strong id="proofWhen"></strong></p>
         <ol class="howto">
           <li>Captura de tu historia con el flyer.</li>
           <li>Captura de quién la ha visto (desliza hacia arriba en tu historia).</li>
@@ -340,6 +346,7 @@ footer img { width: 140px; height: auto; display: block; margin: 0 auto 10px; op
         <div><small>Fecha</small><strong id="infoDate"></strong></div>
         <div><small>Apertura</small><strong id="infoOpen"></strong></div>
         <div><small>Edad</small><strong id="infoAge"></strong></div>
+        <div><small>Capturas hasta</small><strong id="infoProof"></strong></div>
       </div>
       <details class="more" id="more" hidden>
         <summary>Info y dress code</summary>
@@ -395,6 +402,10 @@ footer img { width: 140px; height: auto; display: block; margin: 0 auto 10px; op
   $("infoDate").textContent = short(noon(night.date));
   $("infoOpen").textContent = hour(night.startsAt);
   $("infoAge").textContent = night.minAge ? "+" + night.minAge : "—";
+  const until = VipsyImagen.clock(night.proofClosesAt);
+  $("infoProof").textContent = until;
+  $("deadline").textContent = "Capturas del flyer: de " + VipsyImagen.clock(night.proofOpensAt) + " a " + until;
+  $("deadline").hidden = false;
   if (night.info) { $("moreText").textContent = night.info; $("more").hidden = false; }
 
   if (night.flyerImage) $("flyer").src = night.flyerImage;

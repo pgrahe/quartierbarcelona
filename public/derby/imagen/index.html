@@ -307,6 +307,7 @@ footer strong { display: block; margin-bottom: 6px; font-weight: 800; font-size:
   <div class="badges">
     <span class="badge"><i></i>Lista de imagen abierta</span>
     <span class="badge alt" id="maxBadge" hidden></span>
+    <span class="badge alt" id="proofBadge" hidden></span>
   </div>
 </header>
 
@@ -381,7 +382,7 @@ footer strong { display: block; margin-bottom: 6px; font-weight: 800; font-size:
       <div class="proofbox" id="proof" hidden>
         <div class="sep"></div>
         <div class="step"><span class="num">3</span><h2>Sube tus capturas</h2></div>
-        <p class="lead" style="margin-bottom:14px">Publica el flyer en tu historia de Instagram (pública, no solo mejores amigos) y déjala puesta toda la noche.</p>
+        <p class="lead" style="margin-bottom:14px">Publica el flyer en tu historia de Instagram (pública, no solo mejores amigos) y déjala puesta toda la noche. <strong id="proofWhen"></strong></p>
         <ol class="howto">
           <li>Captura de tu historia con el flyer.</li>
           <li>Captura de quién la ha visto (desliza hacia arriba en tu historia).</li>
@@ -408,6 +409,7 @@ footer strong { display: block; margin-bottom: 6px; font-weight: 800; font-size:
         <div><small>Sala</small><strong>Badiu</strong></div>
         <div><small>Zona</small><strong>La Cerdanya</strong></div>
         <div id="maxInfo" hidden><small>Entrada máx.</small><strong id="maxInfoVal"></strong></div>
+        <div id="proofInfo" hidden><small>Capturas hasta</small><strong id="proofInfoVal"></strong></div>
       </div>
     </div>
   </section>
@@ -450,6 +452,17 @@ footer strong { display: block; margin-bottom: 6px; font-weight: 800; font-size:
   }
 
   VipsyImagen.mount({ slug: CONFIG.SLUG, storageKey: CONFIG.STORAGE_KEY, fileName: CONFIG.FILE_NAME });
+
+  // The upload deadline as Vipsy has it (the bot enforces the same time).
+  VipsyImagen.call("campaign", { slug: CONFIG.SLUG }).then((c) => {
+    if (!c.proofClosesAt) return;
+    const until = VipsyImagen.clock(c.proofClosesAt);
+    $("proofBadge").textContent = "Capturas hasta la " + until;
+    $("proofBadge").hidden = false;
+    $("proofInfoVal").textContent = until;
+    $("proofInfo").hidden = false;
+    $("info").style.setProperty("--cols", CONFIG.MAX_ENTRY ? "5" : "4");
+  }).catch(() => {});
 }
 </script>
 </body>

@@ -51,6 +51,10 @@
     token: "Tu enlace ya no es válido. Vuelve a apuntarte con el mismo Instagram y correo.",
   };
 
+  const clock = (iso) =>
+    new Intl.DateTimeFormat("es-ES", { hour: "numeric", minute: "2-digit", hour12: false, timeZone: "Europe/Madrid" })
+      .format(new Date(iso));
+
   const when = (iso) =>
     new Intl.DateTimeFormat("es-ES", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Madrid" })
       .format(new Date(iso));
@@ -174,9 +178,13 @@
 
       function render(s) {
         box.hidden = false;
+        const deadline = s.proofClosesAt ? clock(s.proofClosesAt) : null;
+        if ($("proofWhen") && s.proofOpensAt && s.proofClosesAt) {
+          $("proofWhen").textContent = "Súbelas entre las " + clock(s.proofOpensAt) + " y la " + deadline + ". Después ya no se aceptan.";
+        }
         if (s.window === "before") {
           lock.hidden = false;
-          lock.textContent = "Se abre " + when(s.proofOpensAt) + ". Publica la historia con el flyer y vuelve aquí a esa hora.";
+          lock.textContent = "Se abre " + when(s.proofOpensAt) + " y tienes hasta la " + deadline + ". Publica la historia con el flyer y vuelve aquí a esa hora.";
           pform.hidden = true;
           return;
         }
@@ -197,7 +205,7 @@
           show(v === "rejected" ? "bad" : "", v === "rejected" ? "No hemos podido validar tus capturas." : "El plazo para subir las capturas ha terminado.");
         } else {
           pform.hidden = false;
-          if (v === "rejected") show("bad", (s.hint ? s.hint + " " : "No hemos podido validar tus capturas. ") + "Puedes volver a subirlas.");
+          if (v === "rejected") show("bad", (s.hint ? s.hint + " " : "No hemos podido validar tus capturas. ") + "Puedes volver a subirlas hasta la " + deadline + ".");
           else show("", "");
         }
       }
@@ -265,5 +273,5 @@
     }
   }
 
-  window.VipsyImagen = { mount, call, API };
+  window.VipsyImagen = { mount, call, API, clock };
 })();
