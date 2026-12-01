@@ -6,8 +6,9 @@
  * or, for a page fed by Fourvenues (one list per night, opened on the first
  * sign-up), VipsyImagen.mount({ target: { page: "velvet", fv: "<night id>" }, … }).
  * VipsyImagen.call(action, body) reaches the same function (e.g. "page").
- * The page owns the look; this script owns sign-up, the girl's personal link
- * and the two flyer screenshots, all against Vipsy's `image-list` function.
+ * The page owns the look; this script owns sign-up and the WhatsApp unlock,
+ * against Vipsy's `image-list` function. The two flyer screenshots (step 3,
+ * checked by AI) only run with `proofs: true`; no page turns them on yet.
  *
  * Elements it looks for (by id): form (inputs nombre, apellidos, email,
  * instagram, telefono), send, card, okname, waWrap, wa, lockmsg,
@@ -83,10 +84,17 @@
       let ok = v.length >= 2;
       if (el.type === "email") ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
       if (el.name === "instagram") ok = /^@?[A-Za-z0-9._]{1,30}$/.test(v.replace(/^https?:\/\/(www\.)?instagram\.com\//i, "").replace(/[/?].*$/, ""));
-      if (el.name === "telefono") ok = /^[+\d\s().-]{9,20}$/.test(v) && v.replace(/\D/g, "").length >= 9;
+      if (el.name === "telefono") ok = v.replace(/\D/g, "").length === 9;
       el.setAttribute("aria-invalid", ok ? "false" : "true");
       return ok;
     };
+    // The phone in groups of three as she types: 634 218 905.
+    const tel = form.telefono;
+    if (tel) tel.addEventListener("input", () => {
+      const d = tel.value.replace(/\D/g, "").slice(0, 9);
+      tel.value = d.replace(/(\d{3})(?=\d)/g, "$1 ");
+    });
+
     form.querySelectorAll("input").forEach((i) => {
       i.addEventListener("blur", () => { if (i.value) valid(i); });
       i.addEventListener("input", () => { if (i.getAttribute("aria-invalid") === "true") valid(i); });
@@ -112,7 +120,7 @@
       linkParams.set("t", state.t);
       const link = location.origin + location.pathname + "?" + linkParams;
       if ($("myLink")) $("myLink").value = link;
-      proof.show(state);
+      if (proof) proof.show(state);
     }
 
     form.addEventListener("submit", async (e) => {
@@ -127,7 +135,7 @@
           nombre: form.nombre.value,
           apellidos: form.apellidos.value,
           email: form.email.value,
-          instagram: form.instagram.value,
+          ...(form.instagram ? { instagram: form.instagram.value } : {}),
           telefono: form.telefono ? form.telefono.value : "",
         });
         const state = { t: r.token, nombre: r.nombre, whatsapp: r.whatsapp, opens: r.proofOpensAt, closes: r.proofClosesAt };
@@ -150,7 +158,7 @@
     }
 
     // ---- Step 3: the two screenshots --------------------------------------
-    const proof = (() => {
+    const proof = !config.proofs ? null : (() => {
       const box = $("proof"), lock = $("proofLock"), pform = $("proofForm"), stateEl = $("proofState");
       const files = { story: null, viewers: null };
       let token = null, timer = null;

@@ -290,20 +290,13 @@ footer img { width: 140px; height: auto; display: block; margin: 0 auto 10px; op
           <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="laura@gmail.com" required>
           <div class="err">Revisa el correo, parece que no es válido</div>
         </div>
-        <div class="row">
-          <div class="f">
-            <label for="instagram">Instagram</label>
-            <input id="instagram" name="instagram" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="@laura.garcia" required>
-            <div class="err">Revisa tu usuario de Instagram</div>
-          </div>
-          <div class="f">
-            <label for="telefono">Teléfono</label>
-            <input id="telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="600 000 000" required>
-            <div class="err">Escribe tu teléfono (mínimo 9 cifras)</div>
-          </div>
+        <div class="f">
+          <label for="telefono">Teléfono</label>
+          <input id="telefono" name="telefono" type="tel" inputmode="numeric" pattern="[0-9 ]*" autocomplete="tel-national" maxlength="11" placeholder="634 218 905" required>
+          <div class="err">Escribe tu teléfono (9 cifras)</div>
         </div>
         <button class="btn primary" id="send" type="submit">Apuntarme</button>
-        <p class="legal">Tus datos solo se usan para gestionar la lista de imagen de Velvet Club. Comprobamos tu número de seguidores de Instagram y las capturas que subas.</p>
+        <p class="legal">Tus datos solo se usan para gestionar la lista de imagen de Velvet Club.</p>
       </form>
 
       <div class="sep"></div>
@@ -318,37 +311,12 @@ footer img { width: 140px; height: auto; display: block; margin: 0 auto 10px; op
       </div>
       <p class="lockmsg" id="lockmsg">Se desbloquea al apuntarte.</p>
 
-      <div id="proof" hidden>
-        <div class="sep"></div>
-        <div class="step"><span class="num">3</span><h2>Sube tus capturas</h2></div>
-        <p class="lead" style="margin-bottom:14px">Publica el flyer en tu historia de Instagram (pública, no solo mejores amigos) y déjala puesta toda la noche. <strong id="proofWhen"></strong></p>
-        <ol class="howto">
-          <li>Captura de tu historia con el flyer.</li>
-          <li>Captura de quién la ha visto (desliza hacia arriba en tu historia).</li>
-        </ol>
-        <p class="aviso" role="note"><strong>Aviso:</strong> las capturas serán analizadas con algoritmos de inteligencia artificial para detectar fraudes o modificaciones.</p>
-        <p class="plock" id="proofLock" hidden></p>
-        <form id="proofForm" hidden>
-          <div class="shots">
-            <label class="shot"><input id="storyIn" type="file" accept="image/png,image/jpeg"><i class="pv" id="storyPrev"></i><span><b>1</b>Tu historia con el flyer</span></label>
-            <label class="shot"><input id="viewersIn" type="file" accept="image/png,image/jpeg"><i class="pv" id="viewersPrev"></i><span><b>2</b>Visualizaciones</span></label>
-          </div>
-          <button class="btn primary" id="proofSend" type="submit" disabled style="margin-top:16px">Enviar capturas</button>
-          <p class="legal">Sube las capturas tal cual salen del móvil, sin recortar ni editar.</p>
-        </form>
-        <p class="pstate" id="proofState" hidden></p>
-        <div class="mylink">
-          <input id="myLink" readonly aria-label="Tu enlace personal">
-          <button type="button" id="copyLink">Copiar</button>
-        </div>
-        <p class="hint" style="text-align:left;color:var(--mute)">Guarda tu enlace: con él vuelves a esta página desde cualquier móvil.</p>
-      </div>
 
       <div class="info">
         <div><small>Fecha</small><strong id="infoDate"></strong></div>
         <div><small>Apertura</small><strong id="infoOpen"></strong></div>
         <div><small>Edad</small><strong id="infoAge"></strong></div>
-        <div><small>Capturas hasta</small><strong id="infoProof"></strong></div>
+        <div><small>Imagen hasta</small><strong id="infoEntry"></strong></div>
       </div>
       <details class="more" id="more" hidden>
         <summary>Info y dress code</summary>
@@ -404,9 +372,9 @@ footer img { width: 140px; height: auto; display: block; margin: 0 auto 10px; op
   $("infoDate").textContent = short(noon(night.date));
   $("infoOpen").textContent = hour(night.startsAt);
   $("infoAge").textContent = night.minAge ? "+" + night.minAge : "—";
-  const until = VipsyImagen.clock(night.proofClosesAt);
-  $("infoProof").textContent = until;
-  $("deadline").textContent = "Capturas del flyer: de " + VipsyImagen.clock(night.proofOpensAt) + " a " + until;
+  const entry = data.maxEntry || "00:30";
+  $("infoEntry").textContent = entry + "h";
+  $("deadline").textContent = "Imagen hasta las " + entry + "h";
   $("deadline").hidden = false;
   if (night.info) { $("moreText").textContent = night.info; $("more").hidden = false; }
 

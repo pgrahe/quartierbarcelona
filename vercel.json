@@ -29,6 +29,16 @@
       "destination": "/velvet/imagen/index.html"
     },
     {
+      "source": "/opulent",
+      "has": [{ "type": "host", "value": "imagen.quartierbarcelona.com" }],
+      "destination": "/opulent/imagen/index.html"
+    },
+    {
+      "source": "/callao",
+      "has": [{ "type": "host", "value": "imagen.quartierbarcelona.com" }],
+      "destination": "/callao/imagen/index.html"
+    },
+    {
       "source": "/imagen",
       "has": [{ "type": "host", "value": "derby.quartierbarcelona.com" }],
       "destination": "/derby/imagen/index.html"
