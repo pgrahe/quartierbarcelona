@@ -239,7 +239,7 @@ input[aria-invalid='true'] + .err { display: block; }
 }
 .ok svg { width: 22px; height: 22px; flex: none; color: var(--green); margin-top: 2px; }
 .done .ok { display: flex; }
-.done form { display: none; }
+.done #form { display: none; }
 
 .info {
   display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
@@ -249,6 +249,26 @@ input[aria-invalid='true'] + .err { display: block; }
 .info div { background: rgba(248, 243, 243, 0.92); padding: 14px 10px; text-align: center; }
 .info small { display: block; color: var(--mute); font-size: 12px; }
 .info strong { font-size: 15px; color: var(--green-deep); white-space: nowrap; letter-spacing: -0.01em; }
+
+/* ---- Step 3: flyer proof ---- */
+.proofbox[hidden] { display: none; }
+.plock { padding: 14px 16px; border-radius: 14px; background: rgba(255,255,255,0.55); border: 1px dashed var(--green-25); color: var(--mute); font-size: 14px; }
+.howto { margin: 0 0 16px; padding: 0 0 0 20px; color: var(--mute); font-size: 14px; }
+.howto li { margin-bottom: 4px; }
+.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.shot { position: relative; display: grid; place-items: center; aspect-ratio: 9 / 16; border-radius: 14px; border: 1.5px dashed var(--green-25); background: rgba(255,255,255,0.6); cursor: pointer; overflow: hidden; text-align: center; padding: 10px; color: var(--green-deep); font-weight: 700; font-size: 13px; line-height: 1.3; }
+.shot input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.shot .pv { position: absolute; inset: 0; background: center / cover no-repeat; }
+.shot.has { border-style: solid; border-color: var(--green); }
+.shot.has span { display: none; }
+.shot b { display: block; font-size: 22px; margin-bottom: 4px; }
+.pstate { margin: 14px 0 0; padding: 12px 14px; border-radius: 12px; font-size: 14px; font-weight: 600; background: rgba(255,255,255,0.6); border: 1px solid var(--green-25); color: var(--ink); }
+.pstate.good { background: var(--green-12); color: var(--green-deep); }
+.pstate.bad { background: rgba(194,65,75,0.08); border-color: rgba(194,65,75,0.35); color: #b0303b; }
+.pstate.wait { color: var(--mute); }
+.mylink { display: flex; gap: 8px; margin-top: 16px; }
+.mylink input { min-height: 44px; font-size: 13px; padding: 10px 12px; }
+.mylink button { flex: none; min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1.5px solid var(--green); background: transparent; color: var(--green); font: 700 14px var(--sans); cursor: pointer; }
 
 footer {
   border-top: 1px solid var(--green-25);
@@ -330,8 +350,20 @@ footer strong { display: block; margin-bottom: 6px; font-weight: 800; font-size:
           <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="laura@gmail.com" required>
           <div class="err">Revisa el correo, parece que no es válido</div>
         </div>
+        <div class="row">
+          <div class="f">
+            <label for="instagram">Instagram</label>
+            <input id="instagram" name="instagram" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="@laura.garcia" required>
+            <div class="err">Revisa tu usuario de Instagram</div>
+          </div>
+          <div class="f">
+            <label for="telefono">Teléfono <span style="font-weight:400;color:var(--mute)">(opcional)</span></label>
+            <input id="telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="600 000 000">
+            <div class="err">Revisa el teléfono</div>
+          </div>
+        </div>
         <button class="btn primary" id="send" type="submit">Apuntarme</button>
-        <p class="legal">Tus datos solo se usan para gestionar la lista de imagen de este evento.</p>
+        <p class="legal">Tus datos solo se usan para gestionar la lista de imagen de este evento. Comprobamos tu número de seguidores de Instagram y las capturas que subas.</p>
       </form>
 
       <div class="sep"></div>
@@ -345,6 +377,31 @@ footer strong { display: block; margin-bottom: 6px; font-weight: 800; font-size:
         </a>
       </div>
       <p class="lockmsg" id="lockmsg">Se desbloquea al apuntarte.</p>
+
+      <div class="proofbox" id="proof" hidden>
+        <div class="sep"></div>
+        <div class="step"><span class="num">3</span><h2>Sube tus capturas</h2></div>
+        <p class="lead" style="margin-bottom:14px">Publica el flyer en tu historia de Instagram (pública, no solo mejores amigos) y déjala puesta toda la noche.</p>
+        <ol class="howto">
+          <li>Captura de tu historia con el flyer.</li>
+          <li>Captura de quién la ha visto (desliza hacia arriba en tu historia).</li>
+        </ol>
+        <p class="plock" id="proofLock" hidden></p>
+        <form id="proofForm" hidden>
+          <div class="shots">
+            <label class="shot"><input id="storyIn" type="file" accept="image/png,image/jpeg"><i class="pv" id="storyPrev"></i><span><b>1</b>Tu historia con el flyer</span></label>
+            <label class="shot"><input id="viewersIn" type="file" accept="image/png,image/jpeg"><i class="pv" id="viewersPrev"></i><span><b>2</b>Visualizaciones</span></label>
+          </div>
+          <button class="btn primary" id="proofSend" type="submit" disabled style="margin-top:16px">Enviar capturas</button>
+          <p class="legal">Sube las capturas tal cual salen del móvil, sin recortar ni editar.</p>
+        </form>
+        <p class="pstate" id="proofState" hidden></p>
+        <div class="mylink">
+          <input id="myLink" readonly aria-label="Tu enlace personal">
+          <button type="button" id="copyLink">Copiar</button>
+        </div>
+        <p class="hint" style="text-align:left">Guarda tu enlace: con él vuelves a esta página desde cualquier móvil.</p>
+      </div>
 
       <div class="info" id="info">
         <div><small>Fecha</small><strong>Dom 6 dic</strong></div>
@@ -362,25 +419,22 @@ footer strong { display: block; margin-bottom: 6px; font-weight: 800; font-size:
   © 2026 Race the night · Lista de imagen gestionada por el equipo de relaciones públicas del evento.
 </footer>
 
+<script src="/imagen/vipsy-imagen.js"></script>
 <script>
 {
   /* =======================================================================
    * EVENT CONFIG — the only block to touch for this event.
-   *
-   * FORM: a Google Form's .../formResponse URL, with each field's entry.N id
-   *       (Google Form → ⋮ → "Get pre-filled link", fill dummy values, copy).
-   *       Left empty, the form refuses to submit instead of pretending.
+   * SLUG: the night's image list in Vipsy (vipsy_image_campaigns.slug).
+   * The WhatsApp link and the proof window come from Vipsy.
    * ===================================================================== */
   const CONFIG = {
-    FORM: "",
-    FIELDS: { nombre: "entry.XXXX", apellidos: "entry.XXXX", email: "entry.XXXX" },
-    WHATSAPP: "",
+    SLUG: "derby-purisima-0612",
     MAX_ENTRY: "",
     STORAGE_KEY: "derby-imagen-0612",
+    FILE_NAME: "Derby-La-Purisima-06-12.jpg",
   };
 
   const $ = (id) => document.getElementById(id);
-
   const t = ['Derby', 'La Purísima', '06.12', 'Badiu', 'La Cerdanya', 'Some things are better above the clouds', 'Race the night', 'Lista imagen']
     .map((s) => '<span>' + s + '</span><span>·</span>').join('');
   $("tk").innerHTML = t.repeat(6);
@@ -395,73 +449,7 @@ footer strong { display: block; margin-bottom: 6px; font-weight: 800; font-size:
     $("info").style.setProperty("--cols", "3");
   }
 
-  if (CONFIG.WHATSAPP) $("wa").href = CONFIG.WHATSAPP;
-
-  const card = $("card"), form = $("form"), send = $("send");
-  const waWrap = $("waWrap"), lockmsg = $("lockmsg"), okname = $("okname");
-
-  const unlock = (name) => {
-    card.classList.add("done");
-    if (CONFIG.WHATSAPP) {
-      waWrap.classList.remove("locked");
-      lockmsg.style.display = "none";
-    } else {
-      lockmsg.textContent = "El enlace al grupo se publicará muy pronto aquí.";
-    }
-    okname.textContent = name ? "¡Ya estás en la lista, " + name + "!" : "¡Ya estás en la lista!";
-  };
-
-  try { const s = JSON.parse(localStorage.getItem(CONFIG.STORAGE_KEY) || "null"); if (s) unlock(s.n); } catch (e) {}
-
-  const valid = (el) => {
-    const v = el.value.trim();
-    const ok = el.type === "email" ? /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) : v.length >= 2;
-    el.setAttribute("aria-invalid", ok ? "false" : "true");
-    return ok;
-  };
-  form.querySelectorAll("input").forEach((i) => i.addEventListener("blur", () => { if (i.value) valid(i); }));
-  form.querySelectorAll("input").forEach((i) => i.addEventListener("input", () => { if (i.getAttribute("aria-invalid") === "true") valid(i); }));
-
-  const cap = (s) => s.trim().replace(/\s+/g, " ").toLowerCase().replace(/(^|[\s-])(\p{L})/gu, (m, a, b) => a + b.toUpperCase());
-
-  const fail = (msg) => {
-    send.disabled = false; send.textContent = "Apuntarme";
-    lockmsg.textContent = msg;
-    lockmsg.style.color = "#b0303b";
-  };
-
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const bad = [...form.querySelectorAll("input")].filter((el) => !valid(el));
-    if (bad.length) { bad[0].focus(); return; }
-    if (!CONFIG.FORM) { fail("La lista aún no está activa. Vuelve a intentarlo en un rato."); return; }
-
-    const n = cap(form.nombre.value), a = cap(form.apellidos.value), m = form.email.value.trim().toLowerCase();
-    send.disabled = true; send.textContent = "Enviando…";
-    const body = new URLSearchParams({ [CONFIG.FIELDS.nombre]: n, [CONFIG.FIELDS.apellidos]: a, [CONFIG.FIELDS.email]: m });
-    try {
-      await fetch(CONFIG.FORM, { method: "POST", mode: "no-cors", body });
-      try { localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify({ n })); } catch (e) {}
-      lockmsg.style.color = "";
-      unlock(n);
-      card.scrollIntoView({ behavior: "smooth", block: "start" });
-    } catch (err) {
-      fail("No se ha podido enviar. Revisa tu conexión y vuelve a intentarlo.");
-    }
-  });
-
-  // Blob download for browsers that ignore `download` on a plain link (iOS in-app browsers).
-  $("dl").addEventListener("click", async (e) => {
-    try {
-      e.preventDefault();
-      const blob = await (await fetch($("dl").href)).blob();
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url; a.download = "Derby-La-Purisima-06-12.jpg";
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 4000);
-    } catch (err) { window.location.href = $("dl").href; }
-  });
+  VipsyImagen.mount({ slug: CONFIG.SLUG, storageKey: CONFIG.STORAGE_KEY, fileName: CONFIG.FILE_NAME });
 }
 </script>
 </body>
