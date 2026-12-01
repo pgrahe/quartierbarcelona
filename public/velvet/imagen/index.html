@@ -290,10 +290,22 @@ footer img { width: 140px; height: auto; display: block; margin: 0 auto 10px; op
           <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="laura@gmail.com" required>
           <div class="err">Revisa el correo, parece que no es válido</div>
         </div>
+        <div class="row">
+          <div class="f">
+            <label for="instagram">Instagram</label>
+            <input id="instagram" name="instagram" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="@laura.garcia" required>
+            <div class="err">Revisa tu usuario de Instagram</div>
+          </div>
+          <div class="f">
+            <label for="telefono">Teléfono</label>
+            <input id="telefono" name="telefono" type="tel" inputmode="numeric" pattern="[0-9 ]*" autocomplete="tel-national" maxlength="11" placeholder="634 218 905" required>
+            <div class="err">Escribe tu teléfono (9 cifras)</div>
+          </div>
+        </div>
         <div class="f">
-          <label for="telefono">Teléfono</label>
-          <input id="telefono" name="telefono" type="tel" inputmode="numeric" pattern="[0-9 ]*" autocomplete="tel-national" maxlength="11" placeholder="634 218 905" required>
-          <div class="err">Escribe tu teléfono (9 cifras)</div>
+          <label for="promotor">Promotor</label>
+          <input id="promotor" name="promotor" autocomplete="off" maxlength="80" placeholder="¿Quién te ha invitado?" required>
+          <div class="err">Escribe el nombre de tu promotor</div>
         </div>
         <button class="btn primary" id="send" type="submit">Apuntarme</button>
         <p class="legal">Tus datos solo se usan para gestionar la lista de imagen de Velvet Club.</p>

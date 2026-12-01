@@ -11,7 +11,7 @@
  * checked by AI) only run with `proofs: true`; no page turns them on yet.
  *
  * Elements it looks for (by id): form (inputs nombre, apellidos, email,
- * instagram, telefono), send, card, okname, waWrap, wa, lockmsg,
+ * instagram, telefono, promotor), send, card, okname, waWrap, wa, lockmsg,
  * proof, proofLock, proofForm, storyIn, viewersIn, storyPrev, viewersPrev,
  * proofSend, proofState, myLink, copyLink, dl (flyer download link).
  * ======================================================================== */
@@ -37,7 +37,8 @@
     name: "Escribe tu nombre y apellidos.",
     email: "Revisa el correo, parece que no es válido.",
     instagram: "Revisa tu usuario de Instagram (sin espacios).",
-    phone: "Revisa tu teléfono: necesitamos un número de al menos 9 cifras.",
+    phone: "Revisa tu teléfono: necesitamos un número de 9 cifras.",
+    promoter: "Escribe el nombre del promotor que te ha invitado.",
     taken: "Ese Instagram ya está apuntado con otro correo. Usa el mismo correo con el que te apuntaste.",
     closed: "La lista de imagen de esta noche ya está cerrada.",
     not_found: "La lista aún no está activa. Vuelve a intentarlo en un rato.",
@@ -82,6 +83,7 @@
     const valid = (el) => {
       const v = el.value.trim();
       let ok = v.length >= 2;
+      if (!el.required && !v) ok = true;
       if (el.type === "email") ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
       if (el.name === "instagram") ok = /^@?[A-Za-z0-9._]{1,30}$/.test(v.replace(/^https?:\/\/(www\.)?instagram\.com\//i, "").replace(/[/?].*$/, ""));
       if (el.name === "telefono") ok = v.replace(/\D/g, "").length === 9;
@@ -136,6 +138,7 @@
           apellidos: form.apellidos.value,
           email: form.email.value,
           ...(form.instagram ? { instagram: form.instagram.value } : {}),
+          promotor: form.promotor ? form.promotor.value : "",
           telefono: form.telefono ? form.telefono.value : "",
         });
         const state = { t: r.token, nombre: r.nombre, whatsapp: r.whatsapp, opens: r.proofOpensAt, closes: r.proofClosesAt };
