@@ -3,6 +3,9 @@
  *
  * A page includes this script after its own markup and calls
  *   VipsyImagen.mount({ slug: "derby-purisima-0612", storageKey: "…", fileName: "…" })
+ * or, for a page fed by Fourvenues (one list per night, opened on the first
+ * sign-up), VipsyImagen.mount({ target: { page: "velvet", fv: "<night id>" }, … }).
+ * VipsyImagen.call(action, body) reaches the same function (e.g. "page").
  * The page owns the look; this script owns sign-up, the girl's personal link
  * and the two flyer screenshots, all against Vipsy's `image-list` function.
  *
@@ -58,11 +61,13 @@
     };
 
     // Her personal link (?t=…) works on any phone, even after clearing the browser.
-    const fromUrl = new URLSearchParams(location.search).get("t");
+    const params = new URLSearchParams(location.search);
+    const fromUrl = params.get("t");
     if (fromUrl) {
       const saved = store.get() || {};
       store.set({ ...saved, t: fromUrl });
-      history.replaceState(null, "", location.pathname);
+      params.delete("t");
+      history.replaceState(null, "", location.pathname + (params.toString() ? "?" + params : ""));
     }
 
     const form = $("form"), send = $("send"), card = $("card");
@@ -98,7 +103,9 @@
       } else {
         say("El enlace al grupo se publicará muy pronto aquí.");
       }
-      const link = location.origin + location.pathname + "?t=" + encodeURIComponent(state.t);
+      const linkParams = new URLSearchParams(location.search);
+      linkParams.set("t", state.t);
+      const link = location.origin + location.pathname + "?" + linkParams;
       if ($("myLink")) $("myLink").value = link;
       proof.show(state);
     }
@@ -111,7 +118,7 @@
       send.disabled = true; send.textContent = "Enviando…";
       try {
         const r = await call("signup", {
-          slug: config.slug,
+          ...(config.target || { slug: config.slug }),
           nombre: form.nombre.value,
           apellidos: form.apellidos.value,
           email: form.email.value,
@@ -257,5 +264,5 @@
     }
   }
 
-  window.VipsyImagen = { mount };
+  window.VipsyImagen = { mount, call, API };
 })();

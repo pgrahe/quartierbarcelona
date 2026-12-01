@@ -9,9 +9,25 @@
       "has": [{ "type": "host", "value": "derby.quartierbarcelona.com" }],
       "destination": "/imagen",
       "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "imagen.quartierbarcelona.com" }],
+      "destination": "https://www.quartierbarcelona.com/",
+      "permanent": false
     }
   ],
   "rewrites": [
+    {
+      "source": "/derby",
+      "has": [{ "type": "host", "value": "imagen.quartierbarcelona.com" }],
+      "destination": "/derby/imagen/index.html"
+    },
+    {
+      "source": "/velvet",
+      "has": [{ "type": "host", "value": "imagen.quartierbarcelona.com" }],
+      "destination": "/velvet/imagen/index.html"
+    },
     {
       "source": "/imagen",
       "has": [{ "type": "host", "value": "derby.quartierbarcelona.com" }],
