@@ -1,0 +1,136 @@
+@font-face {
+  font-family: 'Montserrat';
+  font-weight: 500 700;
+  src: url('../fonts/montserrat-500-latin.woff2') format('woff2');
+  font-display: swap;
+}
+
+/* Club Dabke identity: pure black, neon green, heavy condensed caps.
+   System condensed-black faces only, so it renders instantly and offline. */
+:root {
+  --bg: #000;
+  --card: #0b0b0b;
+  --line: rgba(255, 255, 255, 0.1);
+  --cream: #f2f2ee;
+  --muted: rgba(242, 242, 238, 0.58);
+  --green: #00ff22;
+  --accent: var(--green);
+  --accent-soft: rgba(0, 255, 34, 0.09);
+  --display: 'HelveticaNeue-CondensedBlack', 'Helvetica Neue Condensed Black', 'Impact', 'Haettenschweiler',
+    'Arial Narrow Bold', 'sans-serif-condensed', 'Arial Narrow', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--bg);
+  color: var(--cream);
+  font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
+  font-weight: 500;
+  line-height: 1.45;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+.wrap { max-width: 480px; margin: 0 auto; padding: 0 18px 48px; position: relative; }
+
+.display {
+  font-family: var(--display); font-weight: 900; font-stretch: condensed;
+  text-transform: uppercase; letter-spacing: -0.01em; line-height: 0.92;
+}
+
+.glow {
+  position: fixed; inset: -25vh -30vw auto; height: 60vh; z-index: -1; pointer-events: none;
+  background: radial-gradient(50% 50% at 50% 40%, var(--accent-soft), transparent 70%);
+}
+
+/* Header: small and quiet */
+header {
+  text-align: center; padding: 26px 0 18px; margin: 0 24px;
+  border-bottom: 1px solid var(--line);
+}
+.seal {
+  width: 40px; height: 40px; margin: 0 auto 10px; border: 3px solid var(--green); border-radius: 50%;
+  display: grid; place-items: center; color: var(--green);
+  font: 700 15px/1 'Geeza Pro', 'Noto Kufi Arabic', 'Noto Sans Arabic', Tahoma, sans-serif;
+  padding-bottom: 3px;
+}
+.brand { color: var(--green); font-size: 30px; }
+.event-line {
+  margin-top: 8px; font-size: 9.5px; font-weight: 700; letter-spacing: 0.22em; white-space: nowrap;
+  text-transform: uppercase; color: var(--cream);
+}
+.event-sub {
+  margin-top: 5px; font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted);
+}
+header i { font-style: normal; color: var(--green); padding: 0 3px; }
+
+.carta-head { text-align: center; padding: 24px 0 4px; }
+.carta-name {
+  display: inline-flex; align-items: center; gap: 12px;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.34em; text-transform: uppercase; color: var(--accent);
+}
+.carta-name::before, .carta-name::after { content: ''; width: 28px; height: 1px; background: currentColor; opacity: 0.6; }
+.carta-title { font-size: 54px; margin-top: 8px; }
+.price-pill {
+  display: inline-flex; align-items: center; gap: 10px; margin-top: 14px;
+  padding: 6px 6px 6px 16px; border: 1px solid var(--line); border-radius: 999px;
+  color: var(--muted); font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase;
+}
+.price-pill b {
+  font-family: var(--display); font-weight: 900; font-size: 20px; letter-spacing: 0;
+  color: #000; background: var(--green); border-radius: 999px; padding: 4px 12px 3px;
+}
+
+.drinks { display: grid; gap: 12px; margin-top: 24px; }
+.drink {
+  display: grid; grid-template-columns: 108px 1fr; gap: 6px; align-items: center;
+  background: var(--card);
+  border: 1px solid var(--line); border-radius: 18px;
+  padding: 14px 18px 14px 6px; position: relative; overflow: hidden;
+  opacity: 0; transform: translateY(14px);
+  animation: rise 0.6s cubic-bezier(.2,.7,.2,1) forwards;
+}
+.drink::after {
+  content: ''; position: absolute; left: -40px; top: 50%; width: 180px; height: 180px; transform: translateY(-50%);
+  background: radial-gradient(closest-side, var(--tint), transparent); opacity: 0.2; pointer-events: none;
+}
+@keyframes rise { to { opacity: 1; transform: none; } }
+.drink svg { width: 108px; height: 145px; position: relative; z-index: 1; }
+.drink-body { position: relative; z-index: 1; }
+.drink-tag {
+  display: inline-block; font-size: 8.5px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--accent); border: 1px solid var(--accent); padding: 2px 7px; border-radius: 999px; margin-bottom: 8px;
+}
+.drink h3 { font-size: 34px; }
+.drink .en { font-size: 11px; color: var(--muted); margin: 7px 0 10px; }
+.drink .en em { display: block; font-style: italic; opacity: 0.8; }
+.ings { display: flex; flex-wrap: wrap; gap: 5px; list-style: none; }
+.ings li {
+  font-size: 10.5px; padding: 4px 9px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06); white-space: nowrap;
+}
+.ings li.spirit { background: var(--green); color: #000; font-weight: 700; }
+
+.switch {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin-top: 28px; padding: 18px 20px; border-radius: 18px;
+  border: 1px solid var(--line); color: var(--cream); text-decoration: none;
+}
+.switch small { display: block; font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.switch span { font-size: 26px; }
+.switch .arrow { font-size: 22px; color: var(--accent); }
+
+footer { text-align: center; margin-top: 28px; font-size: 10.5px; color: var(--muted); letter-spacing: 0.06em; }
+footer p + p { margin-top: 6px; }
+.lineup { color: var(--cream); letter-spacing: 0.2em; text-transform: uppercase; font-size: 10px; font-weight: 700; }
+.foot-logo { width: 96px; height: auto; display: block; margin: 22px auto 0; opacity: 0.7; }
+
+@media (prefers-reduced-motion: reduce) {
+  .drink { animation: none; opacity: 1; transform: none; }
+}
+@media (max-width: 360px) {
+  .drink { grid-template-columns: 90px 1fr; }
+  .drink svg { width: 90px; height: 124px; }
+  .drink h3 { font-size: 30px; }
+  .carta-title { font-size: 46px; }
+}
