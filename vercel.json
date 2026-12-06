@@ -15,6 +15,12 @@
       "has": [{ "type": "host", "value": "imagen.quartierbarcelona.com" }],
       "destination": "https://www.quartierbarcelona.com/",
       "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "exclusive.quartierbarcelona.com" }],
+      "destination": "/exclusive",
+      "permanent": false
     }
   ],
   "rewrites": [
