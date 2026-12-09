@@ -56,15 +56,23 @@ const LOGO_FADE_MS = 900
  *  The mobile file stays at the source's native 1080x1920. An earlier pass cut
  *  it to 900x1600/crf33 to speed up loading, which was a mistake: a phone
  *  renders this hero at ~1170px (390pt x3), so that was upscaled AND heavily
- *  quantised — mushy hair, no grain, plastic skin. It is encoded at crf27 with
- *  aq-mode=3 instead, which keeps detail in the dark areas the scrim sits over.
+ *  quantised — mushy hair, no grain, plastic skin. Resolution is the thing to
+ *  keep; bitrate is not: x264 veryslow, crf31, aq-mode=3, maxrate 3M, no audio,
+ *  faststart (~4.6MB, down from 8.5MB at crf27 — the hero is most of the
+ *  site's Vercel data transfer, and faces look the same).
+ *
+ *  `hero-1080.mp4` is now 1280x720 (crf29, maxrate 2M, ~2.9MB): the 16:9 crop
+ *  of a vertical master is only 608 lines tall, so a 1920x1080 encode spent
+ *  bits on upscaled pixels with no extra detail. The filename is kept so the
+ *  path and its cache headers stay put.
  *
  *  Load time is bought back from `heroSrc()` being resolved on first render
  *  (see below), not from starving the encode.
  *
- *  `?v=7` busts caches still holding the old encodes. */
-const HERO_DESKTOP = '/video/hero-1080.mp4?v=7'
-const HERO_MOBILE = '/video/hero-vertical.mp4?v=7'
+ *  `?v=8` busts caches still holding the old encodes. Posters are unchanged
+ *  and stay on `?v=7`. */
+const HERO_DESKTOP = '/video/hero-1080.mp4?v=8'
+const HERO_MOBILE = '/video/hero-vertical.mp4?v=8'
 const POSTER_DESKTOP = '/video/hero-poster.jpg?v=7'
 const POSTER_MOBILE = '/video/hero-poster-vertical.jpg?v=7'
 
@@ -97,7 +105,7 @@ export default function Hero({ variant = 'home' }) {
   const [playing, setPlaying] = useState(false)
   // Resolved lazily on the FIRST render, not in an effect afterwards. Starting
   // from the desktop value meant a phone put <video src="hero-1080.mp4"> into
-  // the DOM with preload="auto", began pulling the 7.6MB landscape file, and
+  // the DOM with preload="auto", began pulling the landscape file, and
   // only then swapped to the vertical one — downloading two heavy videos and
   // delaying the frame it actually needed. This was the single largest cause
   // of the hero appearing frozen on mobile.
